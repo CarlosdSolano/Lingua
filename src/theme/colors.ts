@@ -1,0 +1,1 @@
+export const C = { paper:'#E9DFC9', paper2:'#F4EDDF', rust:'#A34D36', moss:'#263E32', ochre:'#D5A85D', mist:'#777B91', ink:'#28251F', muted:'#766F63', line:'#CBBDA5', white:'#FFF5E6', sage:'#E1E8DC' };
