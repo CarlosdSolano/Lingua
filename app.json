@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "LINGUA",
+    "slug": "lingua-mobile",
+    "scheme": "lingua",
+    "version": "1.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "plugins": [
+      "expo-router",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "LINGUA usa el micr\u00f3fono para transcribir tu pr\u00e1ctica."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.lingua.mundosvivos"
+    },
+    "android": {
+      "package": "com.lingua.mundosvivos",
+      "adaptiveIcon": {
+        "backgroundColor": "#E9DFC9"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
