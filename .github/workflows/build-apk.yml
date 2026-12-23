@@ -1,38 +1,46 @@
 name: Generar APK Android
+
 on:
   workflow_dispatch:
   push:
     branches: [main, master]
+
 permissions:
   contents: read
-concurrency:
-  group: lingua-apk-${{ github.ref }}
-  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      CI: '1'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validar token
+
+      - name: Validar token Expo
         run: |
           if [ -z "$EXPO_TOKEN" ]; then
-            echo '::error::Configura el secreto EXPO_TOKEN en GitHub.'
+            echo "::error::Configura el secreto EXPO_TOKEN en GitHub."
             exit 1
           fi
+
       - name: Instalar dependencias
         run: |
-          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
       - name: Verificar TypeScript
         run: npm run typecheck
-      - uses: expo/expo-github-action@v8
-        with:
-          eas-version: latest
-          token: ${{ secrets.EXPO_TOKEN }}
-      - name: Generar APK
-        run: eas build --platform android --profile preview --non-interactive --wait
+
+      - name: Generar APK con EAS
+        run: npx --yes eas-cli@latest build --platform android --profile preview --non-interactive --wait
