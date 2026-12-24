@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "LINGUA",
+    "name": "LENGUAJE",
     "slug": "lingua-mobile",
-    "scheme": "lingua",
+    "scheme": "idioma",
     "version": "1.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
@@ -12,7 +12,7 @@
       [
         "expo-audio",
         {
-          "microphonePermission": "LINGUA usa el micr\u00f3fono para transcribir tu pr\u00e1ctica."
+          "microphonePermission": "LINGUA usa el micrófono para transcribir tu práctica"
         }
       ]
     ],
@@ -31,6 +31,12 @@
     },
     "web": {
       "bundler": "metro"
+    },
+    "owner": "carlosda98",
+    "extra": {
+      "eas": {
+        "projectId": "9b324b39-168d-4c2a-88e9-a34224aa44f1"
+      }
     }
   }
 }
